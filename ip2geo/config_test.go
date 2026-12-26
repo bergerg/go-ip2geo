@@ -21,7 +21,7 @@ func TestConfigDatastoreTypeDefinedShouldReturnValue(t *testing.T) {
 	os.Setenv(datastoreType, expected)
 	dsType := NewConfig().GetDatastoreType()
 	if dsType != expected {
-		t.Fatalf(fmt.Sprintf("expecting config %s to be %s, but %s was found", datastoreType, expected, dsType))
+		t.Fatal(fmt.Sprintf("expecting config %s to be %s, but %s was found", datastoreType, expected, dsType))
 	}
 }
 
@@ -39,7 +39,7 @@ func TestConfigDatastoreUrlDefinedShouldReturnValue(t *testing.T) {
 	os.Setenv(datastoreUrl, expected)
 	url := NewConfig().GetDatastoreUrl()
 	if url != expected {
-		t.Fatalf(fmt.Sprintf("expecting config %s to be %s, but %s was found", datastoreUrl, expected, url))
+		t.Fatal(fmt.Sprintf("expecting config %s to be %s, but %s was found", datastoreUrl, expected, url))
 	}
 }
 
@@ -68,14 +68,14 @@ func TestConfigRateLimitRpsDefinedShouldReturnValue(t *testing.T) {
 	os.Setenv(rateLimitRps, strconv.Itoa(expected))
 	rps := NewConfig().GetRateLimitRps()
 	if rps != expected {
-		t.Fatalf(fmt.Sprintf("expecting config %s to be %v, but %v was found", datastoreUrl, expected, rps))
+		t.Fatal(fmt.Sprintf("expecting config %s to be %v, but %v was found", datastoreUrl, expected, rps))
 	}
 }
 
 func TestConfigPortMissingKeyShouldFallback(t *testing.T) {
 	configuredPort := NewConfig().GetPort()
 	if configuredPort != 8080 {
-		t.Fatalf(fmt.Sprintf("expecting config %s to be %v, but %v was found", port, 8080, configuredPort))
+		t.Fatal(fmt.Sprintf("expecting config %s to be %v, but %v was found", port, 8080, configuredPort))
 	}
 }
 
@@ -95,6 +95,6 @@ func TestConfigPortDefinedShouldReturnValue(t *testing.T) {
 	os.Setenv(port, strconv.Itoa(expected))
 	configuredPort := NewConfig().GetPort()
 	if configuredPort != expected {
-		t.Fatalf(fmt.Sprintf("expecting config %s to be %v, but %v was found", datastoreUrl, expected, configuredPort))
+		t.Fatal(fmt.Sprintf("expecting config %s to be %v, but %v was found", datastoreUrl, expected, configuredPort))
 	}
 }

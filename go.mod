@@ -1,3 +1,3 @@
 module torq.io/ip2geo
 
-go 1.22.0
+go 1.27.0

@@ -1,6 +1,6 @@
 services:
   tests:
-    image: golang:1.22
+    image: golang:1.27
     stop_signal: SIGKILL
     stdin_open: true
     tty: true
